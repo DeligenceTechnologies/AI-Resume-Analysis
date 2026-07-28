@@ -111,24 +111,25 @@ const ManualApplicationForm = ({ isOpen, onClose, job, onSuccess }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full p-8 relative my-8">
-          {/* Close Button */}
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
-          >
-            <FaTimes className="text-xl" />
-          </button>
-
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[calc(100vh-2rem)] flex flex-col relative overflow-hidden">
           {/* Header */}
-          <div className="mb-6">
+          <div className="sticky top-0 z-10 bg-white px-8 pt-8 pb-4 border-b border-gray-100">
+            {/* Close Button */}
+            <button
+              onClick={onClose}
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition-colors"
+              aria-label="Close manual application form"
+            >
+              <FaTimes className="text-xl" />
+            </button>
+
             <h3 className="text-2xl font-bold text-gray-900 mb-2">Manual Application</h3>
             <p className="text-gray-600">Apply for {job?.title}</p>
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-6 overflow-y-auto px-8 py-6">
             {/* Personal Information */}
             <div className="space-y-4">
               <h4 className="text-lg font-semibold text-gray-900 border-b pb-2">Personal Information</h4>
